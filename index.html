@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Budget-Rechner IT-Umschulung (3/2-Hybrid)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -103,6 +104,10 @@
 
     /* Druckansicht sauber formatieren */
     @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
       .no-print {
         display: none !important;
       }
@@ -141,11 +146,11 @@
           Monatsbudget-Rechner · 3/2-Hybrid-Rhythmus
         </h1>
         <p class="max-w-3xl text-sm text-slate-600 dark:text-slate-400">
-          Detaillierte Kalkulation für Miete, Strom/Gas, Raten, Verträge, Grundbedarf, Pendelkosten und Freizeit – inklusive automatischer Speicherung, Export/Import und Druckansicht.
+          Detaillierte Kalkulation für Miete, Strom/Gas, Raten, Verträge, Grundbedarf, Pendelkosten und Freizeit – inklusive automatischer Speicherung und PDF-Ausgabe.
         </p>
       </div>
 
-      <!-- Aktions-Buttons (Theme, Export, Import, Drucken, Reset) -->
+      <!-- Aktions-Buttons (Theme, PDF, Reset) -->
       <div class="no-print flex flex-wrap items-center gap-2.5">
         <button
           id="themeToggleBtn"
@@ -157,28 +162,11 @@
         </button>
 
         <button
-          id="exportJsonBtn"
+          id="pdfDownloadBtn"
           type="button"
           class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-surface-800 dark:text-slate-200 dark:hover:bg-surface-700"
         >
-          Export (JSON)
-        </button>
-
-        <button
-          id="importJsonBtn"
-          type="button"
-          class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-surface-800 dark:text-slate-200 dark:hover:bg-surface-700"
-        >
-          Import (JSON)
-        </button>
-        <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" />
-
-        <button
-          id="printBtn"
-          type="button"
-          class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-surface-800 dark:text-slate-200 dark:hover:bg-surface-700"
-        >
-          Drucken
+          PDF herunterladen
         </button>
 
         <button
@@ -1481,61 +1469,7 @@
     }
 
     /**
-     * Exportiert den aktuellen Budget-Stand als JSON-Datei.
-     */
-    function exportStateAsJson() {
-      try {
-        const payload = {
-          app: 'Budget-Rechner IT-Umschulung (3/2-Hybrid)',
-          exportedAt: new Date().toISOString(),
-          data: state,
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'budget-umschulung-3-2.json';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showBanner('Budget-Daten wurden als JSON-Datei (budget-umschulung-3-2.json) exportiert.');
-      } catch (err) {
-        console.error('Export fehlgeschlagen:', err);
-        showBanner('Export als JSON war in diesem Browser nicht möglich.');
-      }
-    }
-
-    /**
-     * Importiert einen Budget-Stand aus einer ausgewählten JSON-Datei.
-     */
-    function handleImportFile(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        try {
-          const parsed = JSON.parse(String(event.target?.result || ''));
-          const candidate = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
-          state = normalizeState(candidate);
-          customContractCounter = computeInitialContractCounter(state);
-          saveState();
-          renderExpenseControls();
-          syncFixedInputs();
-          refreshCalculations();
-          showBanner(`JSON-Datei "${file.name}" wurde erfolgreich importiert und gespeichert.`);
-        } catch (err) {
-          console.error('Import fehlgeschlagen:', err);
-          showBanner('Die gewählte Datei enthielt kein gültiges JSON-Budgetformat.');
-        }
-      };
-      reader.onerror = () => {
-        showBanner('Beim Lesen der JSON-Datei ist ein Fehler aufgetreten.');
-      };
-      reader.readAsText(file, 'utf-8');
-    }
-
-    /**
-     * Registriert alle Event-Listener für Theme, Export/Import, Drucken, Reset, Pendeln und Einkommen.
+     * Registriert alle Event-Listener für Theme, PDF, Reset, Pendeln und Einkommen.
      */
     function initEventListeners() {
       // Hell-/Dunkelmodus
@@ -1544,22 +1478,33 @@
         applyTheme(isDark ? 'light' : 'dark');
       });
 
-      // JSON Export & Import
-      document.getElementById('exportJsonBtn').addEventListener('click', exportStateAsJson);
+      // PDF-Ausgabe als direkte Datei
+      document.getElementById('pdfDownloadBtn').addEventListener('click', async () => {
+        if (!window.html2pdf) {
+          showBanner('PDF-Erstellung wird geladen. Bitte erneut versuchen.');
+          return;
+        }
 
-      const fileInput = document.getElementById('importFileInput');
-      document.getElementById('importJsonBtn').addEventListener('click', () => {
-        fileInput.value = '';
-        fileInput.click();
-      });
-      fileInput.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (file) handleImportFile(file);
-      });
+        const pdfRoot = document.querySelector('.mx-auto.max-w-7xl');
+        if (!pdfRoot) return;
 
-      // Druckansicht
-      document.getElementById('printBtn').addEventListener('click', () => {
-        window.print();
+        showBanner('PDF wird erstellt …');
+        try {
+          await window.html2pdf()
+            .set({
+              margin: [8, 8, 8, 8],
+              filename: 'budget-umschulung-3-2.pdf',
+              image: { type: 'jpeg', quality: 0.98 },
+              html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            })
+            .from(pdfRoot)
+            .save();
+          showBanner('PDF-Datei wurde heruntergeladen.');
+        } catch (error) {
+          console.error('PDF-Erstellung fehlgeschlagen:', error);
+          showBanner('PDF-Datei konnte nicht erstellt werden.');
+        }
       });
 
       // Präsenztage / Woche
