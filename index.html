@@ -212,7 +212,7 @@
         </div>
         <div id="kpiIncome" class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">0,00 €</div>
         <p id="kpiIncomeSub" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-          0 € ALG I / Gehalt + 0 € Prämie + 0 € Fahrtgeld
+          0 € ALG I / Gehalt + 0 € Weiterbildungsgeld + 0 € Fahrtgeld + 0 € Kindergeld
         </p>
       </div>
 
@@ -365,12 +365,48 @@
           <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
             <div>
               <h2 id="incomeHeading" class="text-lg font-bold text-slate-900 dark:text-white">Monatliches Einkommen</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">ALG I / Gehalt, Weiterbildungsgeld und Fahrtgeld</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">ALG I / Gehalt, Weiterbildungsgeld, Fahrtgeld und Kindergeld</p>
             </div>
             <span id="incomeTotalBadge" class="rounded-lg bg-sky-500/15 px-3 py-1 text-sm font-bold text-sky-700 dark:text-sky-300">0,00 €</span>
           </div>
 
           <div class="space-y-4">
+            <div class="rounded-xl border border-emerald-500/25 bg-emerald-50/70 p-3.5 dark:border-emerald-500/20 dark:bg-emerald-950/20">
+              <h3 class="mb-2 text-sm font-semibold text-slate-900 dark:text-slate-100">Kinder & Familienleistungen</h3>
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="childrenCountInput" class="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Kindergeld-berechtigte Kinder</label>
+                  <div class="flex items-center gap-1">
+                    <input id="childrenCountInput" type="number" min="0" max="20" step="1" class="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-white" />
+                    <span class="text-xs text-slate-500 dark:text-slate-400">Kinder</span>
+                  </div>
+                </div>
+                <div>
+                  <label for="kindergeldPerChildInput" class="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Kindergeld je Kind / Monat</label>
+                  <div class="flex items-center gap-1">
+                    <input id="kindergeldPerChildInput" type="number" min="0" max="1000" step="1" class="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-white" />
+                    <span class="text-xs text-slate-500 dark:text-slate-400">€</span>
+                  </div>
+                </div>
+              </div>
+              <p id="kindergeldTotalText" class="mt-2 text-xs font-semibold text-emerald-800 dark:text-emerald-300">Kindergeld gesamt: 0,00 € / Monat</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                Aktueller Richtwert: 259 € je Kind und Monat. Der Betrag ist anpassbar; für die Planung ab 2027 bitte den dann gültigen Satz prüfen.
+                <a href="https://www.arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/kindergeld-anspruch-hoehe-dauer" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-2">Bundesagentur für Arbeit: Kindergeld</a>
+              </p>
+              <div class="mt-3">
+                <label for="kinderzuschlagInput" class="mb-1 block text-xs font-medium text-slate-700 dark:text-slate-300">Bewilligter Kinderzuschlag / Monat (optional)</label>
+                <div class="flex items-center gap-1">
+                  <input id="kinderzuschlagInput" type="number" min="0" max="6000" step="1" class="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-white" />
+                  <span class="text-xs text-slate-500 dark:text-slate-400">€</span>
+                </div>
+                <p class="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
+                  Nur eintragen, wenn du ihn tatsächlich bekommst: bis zu 297 € je Kind, abhängig von Einkommen und Situation; Antrag erforderlich.
+                  <a href="https://www.arbeitsagentur.de/familie-und-kinder/kinderzuschlag-verstehen/kinderzuschlag-anspruch-hoehe-dauer" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-2">Voraussetzungen & KiZ-Lotse</a>
+                </p>
+              </div>
+            </div>
+
             <!-- ALG I -->
             <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-800/80 dark:bg-surface-850/60">
               <div class="mb-2 flex items-center justify-between gap-2">
@@ -491,6 +527,14 @@
                 Strecke und Kraftstoffkosten kannst du individuell eintragen oder automatisch berechnen lassen.
               </div>
             </li>
+            <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800/80 dark:bg-surface-950/50">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+              <div>
+                <strong class="text-slate-900 dark:text-white">ALG I mit Kind:</strong>
+                Mit mindestens einem berücksichtigungsfähigen Kind beträgt der Leistungssatz 67 % statt 60 % des pauschalierten Nettoentgelts. Das ALG I hier bitte anhand deines Bescheids eintragen.
+                <a href="https://www.gesetze-im-internet.de/sgb_3/__149.html" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-2">§ 149 SGB III</a>
+              </div>
+            </li>
           </ul>
         </aside>
       </div>
@@ -510,7 +554,7 @@
      * - Kraftstoff (manuell oder automatisch anhand der Pendelstrecke)
      * - Freizeit & Flexibles
      */
-    const STORAGE_KEY = 'umschulung_budget_3_2_v3';
+    const STORAGE_KEY = 'umschulung_budget_3_2_v4';
     const THEME_KEY = 'umschulung_budget_theme_v1';
 
     const DEFAULT_STATE = {
@@ -522,6 +566,9 @@
         alg1: 0,
         trainingBonus: 0,
         travelAllowance: 0,
+        childrenCount: 0,
+        kindergeldPerChild: 259,
+        kinderzuschlag: 0,
       },
       categories: [
         {
@@ -711,6 +758,9 @@
         base.income.alg1 = clampNumber(parsed.income.alg1, 0, 20000, base.income.alg1);
         base.income.trainingBonus = clampNumber(parsed.income.trainingBonus, 0, 10000, base.income.trainingBonus);
         base.income.travelAllowance = clampNumber(parsed.income.travelAllowance, 0, 5000, base.income.travelAllowance);
+        base.income.childrenCount = Math.round(clampNumber(parsed.income.childrenCount, 0, 20, base.income.childrenCount));
+        base.income.kindergeldPerChild = clampNumber(parsed.income.kindergeldPerChild, 0, 1000, base.income.kindergeldPerChild);
+        base.income.kinderzuschlag = clampNumber(parsed.income.kinderzuschlag, 0, 6000, base.income.kinderzuschlag);
       }
 
       if (Array.isArray(parsed.categories)) {
@@ -1203,6 +1253,9 @@
 
       document.getElementById('allowanceSlider').value = Math.min(700, state.income.travelAllowance);
       document.getElementById('allowanceInput').value = state.income.travelAllowance;
+      document.getElementById('childrenCountInput').value = state.income.childrenCount;
+      document.getElementById('kindergeldPerChildInput').value = state.income.kindergeldPerChild;
+      document.getElementById('kinderzuschlagInput').value = state.income.kinderzuschlag;
 
       state.categories.forEach((cat) => {
         cat.items.forEach((item) => {
@@ -1231,7 +1284,10 @@
       const totalIncome =
         Number(state.income.alg1 || 0) +
         Number(state.income.trainingBonus || 0) +
-        Number(state.income.travelAllowance || 0);
+        Number(state.income.travelAllowance || 0) +
+        Number(state.income.childrenCount || 0) * Number(state.income.kindergeldPerChild || 0) +
+        Number(state.income.kinderzuschlag || 0);
+      const totalKindergeld = Number(state.income.childrenCount || 0) * Number(state.income.kindergeldPerChild || 0);
 
       const categoryTotals = state.categories.map((cat) => {
         const sum = cat.items.reduce((acc, item) => acc + Number(item.value || 0), 0);
@@ -1277,8 +1333,9 @@
       // Obere KPI-Karten
       document.getElementById('kpiIncome').textContent = formatEuro(totalIncome);
       document.getElementById('kpiIncomeSub').textContent =
-        `${formatEuroCompact(state.income.alg1)} ALG I / Gehalt + ${formatEuroCompact(state.income.trainingBonus)} Prämie + ${formatEuroCompact(state.income.travelAllowance)} Fahrtgeld`;
+        `${formatEuroCompact(state.income.alg1)} ALG I / Gehalt + ${formatEuroCompact(state.income.trainingBonus)} Weiterbildungsgeld + ${formatEuroCompact(state.income.travelAllowance)} Fahrtgeld + ${formatEuroCompact(totalKindergeld)} Kindergeld + ${formatEuroCompact(state.income.kinderzuschlag)} Kinderzuschlag`;
 
+      document.getElementById('kindergeldTotalText').textContent = `Kindergeld gesamt: ${formatEuro(totalKindergeld)} / Monat`;
       document.getElementById('kpiHardFixed').textContent = formatEuro(hardFixedTotal);
       document.getElementById('kpiHardFixedSub').textContent =
         `${formatPercent(totalIncome > 0 ? (hardFixedTotal / totalIncome) * 100 : 0)} der Gesamteinnahmen`;
@@ -1592,6 +1649,17 @@
       }
       allowanceSlider.addEventListener('input', (e) => handleAllowanceChange(e.target.value));
       allowanceInput.addEventListener('input', (e) => handleAllowanceChange(e.target.value));
+
+      function handleChildrenIncomeChange(field, inputId, rawVal, max) {
+        const value = clampNumber(rawVal, 0, max, 0);
+        state.income[field] = field === 'childrenCount' ? Math.round(value) : value;
+        document.getElementById(inputId).value = state.income[field];
+        saveState();
+        refreshCalculations();
+      }
+      document.getElementById('childrenCountInput').addEventListener('input', (e) => handleChildrenIncomeChange('childrenCount', 'childrenCountInput', e.target.value, 20));
+      document.getElementById('kindergeldPerChildInput').addEventListener('input', (e) => handleChildrenIncomeChange('kindergeldPerChild', 'kindergeldPerChildInput', e.target.value, 1000));
+      document.getElementById('kinderzuschlagInput').addEventListener('input', (e) => handleChildrenIncomeChange('kinderzuschlag', 'kinderzuschlagInput', e.target.value, 6000));
 
       // Reset auf 3/2-Standard
       document.getElementById('resetBtn').addEventListener('click', () => {
