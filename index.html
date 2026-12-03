@@ -504,7 +504,7 @@
     /**
      * Erweiterte Budget-Konfiguration für die zweijährige IT-Umschulung ab Januar 2027 (3/2-Hybrid).
      * Enthält:
-     * - Harte Fixkosten: Miete (extra), Strom und Gas (extra), Raten 1-5 (5 getrennte Felder)
+     * - Harte Fixkosten: Miete, Strom und Gas, Raten 1-5 (5 getrennte Felder)
      *   und Verträge (getrennte Felder + dynamisches Hinzufügen/Löschen weiterer Verträge)
      * - Grundbedarf Lebensmittel
      * - Kraftstoff (manuell oder automatisch anhand der Pendelstrecke)
@@ -535,7 +535,7 @@
           items: [
             {
               id: 'rent_extra',
-              label: 'Miete (extra)',
+              label: 'Miete',
               value: 0,
               min: 0,
               max: 2000,
@@ -543,7 +543,7 @@
             },
             {
               id: 'electricity_gas_extra',
-              label: 'Strom und Gas (extra)',
+              label: 'Strom und Gas',
               value: 0,
               min: 0,
               max: 600,
