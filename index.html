@@ -202,7 +202,7 @@
       </button>
     </div>
 
-    <!-- Obere KPI-Karten: Gesamteinnahmen, Harte Fixkosten, Gesamtausgaben, Überschuss/Defizit & Sparquote -->
+    <!-- Obere KPI-Karten: Gesamteinnahmen, Fixkosten, Gesamtausgaben, Überschuss/Defizit & Sparquote -->
     <section aria-label="Budget-Kennzahlen" class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
       <!-- 1. Gesamteinnahmen -->
       <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90">
@@ -216,10 +216,10 @@
         </p>
       </div>
 
-      <!-- 2. Harte Fixkosten -->
+      <!-- 2. Fixkosten -->
       <div class="rounded-2xl border border-sky-500/30 bg-white p-5 shadow-lg dark:border-sky-500/25 dark:bg-surface-900/90">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Harte Fixkosten</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Fixkosten</span>
           <span class="rounded-lg bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">Miete · Gas · Raten · Verträge</span>
         </div>
         <div id="kpiHardFixed" class="mt-2.5 text-2xl font-extrabold tracking-tight text-sky-700 dark:text-sky-300 sm:text-3xl">0,00 €</div>
@@ -411,11 +411,11 @@
           </div>
         </section>
 
-        <!-- Ausgaben-Regler & Direkteingaben (Harte Fixkosten inkl. Miete, Strom/Gas, Raten 1-5, Verträge + weitere Kategorien) -->
+        <!-- Ausgaben-Regler & Direkteingaben (Fixkosten inkl. Miete, Strom/Gas, Raten 1-5, Verträge + weitere Kategorien) -->
         <section aria-labelledby="expensesHeading" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90 sm:p-6">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
             <div>
-              <h2 id="expensesHeading" class="text-lg font-bold text-slate-900 dark:text-white">Monatliche Ausgaben & Harte Fixkosten</h2>
+              <h2 id="expensesHeading" class="text-lg font-bold text-slate-900 dark:text-white">Monatliche Ausgaben & Fixkosten</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400">
                 Miete, Strom und Gas, Raten 1–5, Verträge (dynamisch erweiterbar), Grundbedarf, Kraftstoff und Freizeit.
               </p>
@@ -480,7 +480,7 @@
             <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800/80 dark:bg-surface-950/50">
               <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-500 dark:bg-sky-400"></span>
               <div>
-                <strong class="text-slate-900 dark:text-white">Harte Fixkosten im Blick:</strong>
+                <strong class="text-slate-900 dark:text-white">Fixkosten im Blick:</strong>
                 Umfasst Miete, Strom und Gas, die Raten 1–5 sowie deine laufenden Verträge – getrennt von Grundbedarf, Kraftstoff und Freizeit.
               </div>
             </li>
@@ -504,7 +504,7 @@
     /**
      * Erweiterte Budget-Konfiguration für die zweijährige IT-Umschulung ab Januar 2027 (3/2-Hybrid).
      * Enthält:
-     * - Harte Fixkosten: Miete, Strom und Gas, Raten 1-5 (5 getrennte Felder)
+     * - Fixkosten: Miete, Strom und Gas, Raten 1-5 (5 getrennte Felder)
      *   und Verträge (getrennte Felder + dynamisches Hinzufügen/Löschen weiterer Verträge)
      * - Grundbedarf Lebensmittel
      * - Kraftstoff (manuell oder automatisch anhand der Pendelstrecke)
@@ -527,7 +527,7 @@
         {
           id: 'housing_utilities',
           title: 'Wohnen: Miete sowie Strom & Gas',
-          subtitle: 'Harte Fixkosten · Miete und Strom/Gas getrennt erfasst',
+          subtitle: 'Fixkosten · Miete und Strom/Gas getrennt erfasst',
           color: '#38bdf8',
           badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
           isHardFixed: true,
@@ -554,7 +554,7 @@
         {
           id: 'installments_1_5',
           title: 'Raten 1 bis 5',
-          subtitle: 'Harte Fixkosten · Fünf getrennte Ratenfelder',
+          subtitle: 'Fixkosten · Fünf getrennte Ratenfelder',
           color: '#818cf8',
           badgeClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
           isHardFixed: true,
@@ -570,7 +570,7 @@
         {
           id: 'contracts_list',
           title: 'Mehrere Verträge',
-          subtitle: 'Harte Fixkosten · Einzelne Verträge anpassbar oder neu hinzufügbar',
+          subtitle: 'Fixkosten · Einzelne Verträge anpassbar oder neu hinzufügbar',
           color: '#a855f7',
           badgeClass: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30',
           isHardFixed: true,
@@ -1225,7 +1225,7 @@
     }
 
     /**
-     * Berechnet Live-Summen für Gesamteinnahmen, Harte Fixkosten, Gesamtausgaben,
+     * Berechnet Live-Summen für Gesamteinnahmen, Fixkosten, Gesamtausgaben,
      * Überschuss/Defizit und Sparquote und aktualisiert alle UI-Elemente.
      */
     function refreshCalculations() {
