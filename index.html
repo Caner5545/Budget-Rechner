@@ -749,9 +749,6 @@
               const found = matchedCat.items.find((i) => i.id === item.id);
               if (found) {
                 item.value = clampNumber(found.value, 0, 50000, item.value);
-                if (typeof found.label === 'string' && found.label.trim()) {
-                  item.label = found.label.trim();
-                }
               }
             });
           }
