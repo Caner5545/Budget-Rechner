@@ -275,12 +275,19 @@
             <div>
               <h2 id="commuteHeading" class="text-lg font-bold text-slate-900 dark:text-white">Pendel-Rhythmus, Fahrtgeld & Kraftstoff</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400">
-                Steuert Präsenztage/Woche und Tagesstrecke (Hin- & Rückfahrt) für den geliehenen Kraftstoff im 3/2-Rhythmus.
+                Steuert Präsenztage/Woche und Tagesstrecke (Hin- & Rückfahrt) für Kraftstoff im 3/2-Rhythmus.
               </p>
             </div>
             <span id="commuteQuotePill" class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
               3/2 Rhythmus · 60 % Präsenz
             </span>
+          </div>
+
+          <div class="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
+            <strong class="block text-sm">Fahrtkostenübernahme prüfen</strong>
+            Bei bewilligten Weiterbildungen kann die Agentur für Arbeit Fahrtkosten anteilig übernehmen – möglich sind bis zu <strong>0,20 € je gefahrenem Kilometer</strong>.
+            Dies ist keine automatische oder garantierte Leistung. Maßgeblich sind Bewilligungsbescheid und Weisungen der Bundesagentur.
+            <a href="https://www.gesetze-im-internet.de/sgb_3/__83.html" target="_blank" rel="noopener noreferrer" class="ml-1 font-semibold underline underline-offset-2">§ 83 Abs. 1 Nr. 2 SGB III</a>
           </div>
 
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -474,7 +481,7 @@
               <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-500 dark:bg-sky-400"></span>
               <div>
                 <strong class="text-slate-900 dark:text-white">Harte Fixkosten im Blick:</strong>
-                Umfasst Miete, Strom und Gas, die Raten 1–5 sowie deine laufenden Verträge – getrennt von Grundbedarf, Kraftstoff-Pendeln und Freizeit.
+                Umfasst Miete, Strom und Gas, die Raten 1–5 sowie deine laufenden Verträge – getrennt von Grundbedarf, Kraftstoff und Freizeit.
               </div>
             </li>
             <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800/80 dark:bg-surface-950/50">
@@ -497,7 +504,7 @@
      * - Harte Fixkosten: Miete (extra), Strom und Gas (extra), Raten 1-5 (5 getrennte Felder)
      *   und Verträge (getrennte Felder + dynamisches Hinzufügen/Löschen weiterer Verträge)
      * - Grundbedarf Lebensmittel
-     * - Kraftstoff-Pendeln (ca. 1.080 km/Monat bei 3/2, kein Wartungstopf)
+     * - Kraftstoff (ca. 1.080 km/Monat bei 3/2, kein Wartungstopf)
      * - Freizeit & Flexibles
      */
     const STORAGE_KEY = 'umschulung_budget_3_2_v2';
@@ -617,7 +624,7 @@
         },
         {
           id: 'kraftstoff_commute',
-          title: 'Kraftstoff-Pendeln',
+          title: 'Kraftstoff',
           subtitle: '~1.080 km/Monat im 3/2-Rhythmus (kein Wartungstopf)',
           color: '#f59e0b',
           badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
