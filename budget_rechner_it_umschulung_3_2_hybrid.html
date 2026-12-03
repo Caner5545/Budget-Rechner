@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget-Rechner IT-Umschulung (3/2-Hybrid)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              950: '#070b14',
+              900: '#0d1322',
+              850: '#121a2e',
+              800: '#18223a',
+              700: '#243152',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Benutzerdefinierte Stile für präzise Range-Slider und saubere Zahlenfelder */
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 7px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+    }
+
+    html.dark input[type="range"]::-webkit-slider-runnable-track {
+      background: #1e293b;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5.5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #0284c7;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.28);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    html.dark input[type="range"]::-webkit-slider-thumb {
+      background: #38bdf8;
+      border: 2px solid #070b14;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 7px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+    }
+
+    html.dark input[type="range"]::-moz-range-track {
+      background: #1e293b;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      border: 2px solid #070b14;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    /* Pfeile bei Number-Inputs dezent halten */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.55;
+    }
+
+    /* Druckansicht sauber formatieren */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      section, aside, header {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900 antialiased selection:bg-sky-500/30 selection:text-sky-200 dark:bg-surface-950 dark:text-slate-100">
+  <!-- Hauptcontainer -->
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Kopfzeile -->
+    <header class="mb-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-800/90 dark:bg-gradient-to-br dark:from-surface-900 dark:via-surface-850 dark:to-surface-900 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-0.5 text-xs font-semibold tracking-wide text-sky-700 dark:text-sky-300">
+            IT-Umschulung · Start Jan 2027
+          </span>
+          <span id="presenceBadge" class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+            60 % Präsenz (≥ 52 % Pflicht)
+          </span>
+          <span id="saveIndicator" class="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            Lokaler Stand gespeichert
+          </span>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          Monatsbudget-Rechner · 3/2-Hybrid-Rhythmus
+        </h1>
+        <p class="max-w-3xl text-sm text-slate-600 dark:text-slate-400">
+          Detaillierte Kalkulation für Miete, Strom/Gas, Raten 1–5, Verträge, Grundbedarf, Diesel-Pendeln und Freizeit – inklusive automatischer Speicherung, Export/Import und Druckansicht.
+        </p>
+      </div>
+
+      <!-- Aktions-Buttons (Theme, Export, Import, Drucken, Reset) -->
+      <div class="no-print flex flex-wrap items-center gap-2.5">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-surface-800 dark:text-slate-200 dark:hover:bg-surface-700"
+        >
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Hellmodus</span>
+        </button>
+
+        <button
+          id="exportJsonBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-surface-800 dark:text-slate-200 dark:hover:bg-surface-700"
+        >
+          Export (JSON)
+        </button>
+
+        <button
+          id="importJsonBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-surface-800 dark:text-slate-200 dark:hover:bg-surface-700"
+        >
+          Import (JSON)
+        </button>
+        <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" />
+
+        <button
+          id="printBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-xs font-semibold text-slate-800 transition hover:bg-slate-200 dark:border-slate-700 dark:bg-surface-800 dark:text-slate-200 dark:hover:bg-surface-700"
+        >
+          Drucken
+        </button>
+
+        <button
+          id="resetBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-xs font-semibold text-sky-800 shadow-sm transition hover:border-sky-400 hover:bg-sky-500/25 active:scale-[0.99] dark:text-sky-200"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Auf 3/2-Standard zurücksetzen
+        </button>
+      </div>
+    </header>
+
+    <!-- Status-Hinweisbox (kein alert/confirm) -->
+    <div id="statusBanner" class="no-print mb-6 hidden items-center justify-between rounded-xl border border-sky-500/30 bg-sky-100 px-4 py-3 text-sm text-sky-900 dark:bg-sky-950/60 dark:text-sky-200">
+      <span id="statusBannerText"></span>
+      <button id="closeBannerBtn" type="button" class="ml-4 rounded-lg px-2.5 py-1 text-xs font-semibold text-sky-800 hover:bg-sky-200/70 dark:text-sky-300 dark:hover:bg-sky-900/60">
+        Ausblenden
+      </button>
+    </div>
+
+    <!-- Obere KPI-Karten: Gesamteinnahmen, Harte Fixkosten, Gesamtausgaben, Überschuss/Defizit & Sparquote -->
+    <section aria-label="Budget-Kennzahlen" class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <!-- 1. Gesamteinnahmen -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Gesamteinnahmen</span>
+          <span class="rounded-lg bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-700 dark:text-sky-300">Monat</span>
+        </div>
+        <div id="kpiIncome" class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">2.054,00 €</div>
+        <p id="kpiIncomeSub" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+          1.688 € ALG I + 150 € Prämie + 216 € Fahrtgeld
+        </p>
+      </div>
+
+      <!-- 2. Harte Fixkosten -->
+      <div class="rounded-2xl border border-sky-500/30 bg-white p-5 shadow-lg dark:border-sky-500/25 dark:bg-surface-900/90">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-700 dark:text-sky-300">Harte Fixkosten</span>
+          <span class="rounded-lg bg-sky-500/15 px-2 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">Miete · Gas · Raten · Verträge</span>
+        </div>
+        <div id="kpiHardFixed" class="mt-2.5 text-2xl font-extrabold tracking-tight text-sky-700 dark:text-sky-300 sm:text-3xl">1.015,00 €</div>
+        <p id="kpiHardFixedSub" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+          Ohne Lebensmittel, Diesel & Freizeit
+        </p>
+      </div>
+
+      <!-- 3. Gesamtausgaben -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Gesamtausgaben</span>
+          <span class="rounded-lg bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-700 dark:text-rose-300">Alle Posten</span>
+        </div>
+        <div id="kpiExpenses" class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">1.569,00 €</div>
+        <p id="kpiExpensesSub" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+          Fixkosten + Grundbedarf + Diesel + Freizeit
+        </p>
+      </div>
+
+      <!-- 4. Überschuss / Defizit -->
+      <div id="balanceCard" class="rounded-2xl border border-emerald-500/35 bg-white p-5 shadow-lg dark:border-emerald-500/30 dark:bg-gradient-to-br dark:from-emerald-950/40 dark:via-surface-900 dark:to-surface-900">
+        <div class="flex items-center justify-between gap-2">
+          <span id="balanceLabel" class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Monatlicher Überschuss</span>
+          <span id="balanceTag" class="rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Positiv</span>
+        </div>
+        <div id="kpiBalance" class="mt-2.5 text-2xl font-extrabold tracking-tight text-emerald-700 dark:text-emerald-300 sm:text-3xl">+485,00 €</div>
+        <p id="kpiBalanceSub" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+          Verfügbarer Puffer nach allen Ausgaben
+        </p>
+      </div>
+
+      <!-- 5. Sparquote -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sparquote</span>
+          <span class="rounded-lg bg-indigo-500/10 px-2 py-0.5 text-[11px] font-medium text-indigo-700 dark:text-indigo-300">Anteil Einnahmen</span>
+        </div>
+        <div id="kpiSavingsRate" class="mt-2.5 text-2xl font-extrabold tracking-tight text-indigo-700 dark:text-indigo-300 sm:text-3xl">23,6 %</div>
+        <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+          <div id="savingsBar" class="h-full rounded-full bg-indigo-500 transition-all duration-300 dark:bg-indigo-400" style="width: 23.6%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hauptbereich: Links Pendel-Rhythmus, Einkommen & Ausgaben-Regler; Rechts Aufschlüsselung & Rahmenbedingungen -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Linke Spalte (7/12) -->
+      <div class="space-y-6 lg:col-span-7">
+        <!-- Pendel- & Fahrtgeld-Simulation -->
+        <section aria-labelledby="commuteHeading" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90 sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div>
+              <h2 id="commuteHeading" class="text-lg font-bold text-slate-900 dark:text-white">Pendel-Rhythmus, Fahrtgeld & Diesel</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Steuert Präsenztage/Woche und Tagesstrecke (Hin- & Rückfahrt) für den geliehenen Diesel im 3/2-Rhythmus.
+              </p>
+            </div>
+            <span id="commuteQuotePill" class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
+              3/2 Rhythmus · 60 % Präsenz
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <!-- Präsenztage pro Woche -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800/90 dark:bg-surface-850/80">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <label for="daysSlider" class="text-sm font-medium text-slate-800 dark:text-slate-200">Präsenztage / Woche</label>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    id="daysInput"
+                    type="number"
+                    min="0"
+                    max="5"
+                    step="0.5"
+                    class="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold text-sky-700 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-sky-300"
+                  />
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Tage</span>
+                </div>
+              </div>
+              <input id="daysSlider" type="range" min="0" max="5" step="0.5" class="w-full" />
+              <div class="mt-2 flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span>0 T. (100% HO)</span>
+                <span id="presenceWarningText" class="font-medium text-emerald-600 dark:text-emerald-400">60% Präsenz (OK)</span>
+                <span>5 T. (Voll)</span>
+              </div>
+            </div>
+
+            <!-- Tagespendelstrecke -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800/90 dark:bg-surface-850/80">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <label for="distanceSlider" class="text-sm font-medium text-slate-800 dark:text-slate-200">Tagesstrecke (Hin & Zurück)</label>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    id="distanceInput"
+                    type="number"
+                    min="0"
+                    max="250"
+                    step="1"
+                    class="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold text-sky-700 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-sky-300"
+                  />
+                  <span class="text-xs text-slate-500 dark:text-slate-400">km</span>
+                </div>
+              </div>
+              <input id="distanceSlider" type="range" min="0" max="200" step="1" class="w-full" />
+              <div class="mt-2 flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span>0 km</span>
+                <span id="monthlyKmText" class="font-medium text-slate-700 dark:text-slate-300">~1.080 km / Monat</span>
+                <span>200 km</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kopplungs-Optionen für Fahrtgeld & Diesel -->
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/90 p-3 text-xs text-slate-700 transition hover:border-slate-300 dark:border-slate-800/80 dark:bg-surface-950/50 dark:text-slate-300 dark:hover:border-slate-700">
+              <input id="autoAllowanceToggle" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-400 text-sky-500 focus:ring-sky-500 dark:border-slate-600 dark:bg-slate-800" />
+              <span>
+                <strong class="block text-slate-900 dark:text-slate-100">Fahrtgeld automatisch aus Tagen & Strecke ableiten</strong>
+                Basis: 3 Tage × 90 km = 216 €/Monat (anteilig skaliert).
+              </span>
+            </label>
+
+            <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/90 p-3 text-xs text-slate-700 transition hover:border-slate-300 dark:border-slate-800/80 dark:bg-surface-950/50 dark:text-slate-300 dark:hover:border-slate-700">
+              <input id="autoDieselToggle" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-400 text-sky-500 focus:ring-sky-500 dark:border-slate-600 dark:bg-slate-800" />
+              <span>
+                <strong class="block text-slate-900 dark:text-slate-100">Dieselkosten automatisch aus km ableiten</strong>
+                Basis: ~1.080 km/Monat bei 3/2 = 110 € Diesel (geliehener Diesel).
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Einkommens-Bausteine -->
+        <section aria-labelledby="incomeHeading" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90 sm:p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div>
+              <h2 id="incomeHeading" class="text-lg font-bold text-slate-900 dark:text-white">Monatliches Einkommen</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">ALG I, Weiterbildungsgeld und Fahrtgeld (Standard: 2.054,00 €)</p>
+            </div>
+            <span id="incomeTotalBadge" class="rounded-lg bg-sky-500/15 px-3 py-1 text-sm font-bold text-sky-700 dark:text-sky-300">2.054,00 €</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- ALG I -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-800/80 dark:bg-surface-850/60">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <label for="algSlider" class="text-sm font-medium text-slate-800 dark:text-slate-200">ALG I (monatlich)</label>
+                <div class="flex items-center gap-1">
+                  <input id="algInput" type="number" min="0" max="5000" step="1" class="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold text-slate-900 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-white" />
+                  <span class="text-xs text-slate-500 dark:text-slate-400">€</span>
+                </div>
+              </div>
+              <input id="algSlider" type="range" min="0" max="3000" step="1" class="w-full" />
+            </div>
+
+            <!-- Weiterbildungsgeld -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-800/80 dark:bg-surface-850/60">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <label for="bonusSlider" class="text-sm font-medium text-slate-800 dark:text-slate-200">Weiterbildungsgeld</label>
+                <div class="flex items-center gap-1">
+                  <input id="bonusInput" type="number" min="0" max="1500" step="5" class="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold text-slate-900 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-white" />
+                  <span class="text-xs text-slate-500 dark:text-slate-400">€</span>
+                </div>
+              </div>
+              <input id="bonusSlider" type="range" min="0" max="500" step="5" class="w-full" />
+            </div>
+
+            <!-- Fahrtgeld -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-slate-800/80 dark:bg-surface-850/60">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <label for="allowanceSlider" class="text-sm font-medium text-slate-800 dark:text-slate-200">
+                  Fahrtgeld-Zuschuss <span class="ml-1 text-xs font-normal text-slate-500 dark:text-slate-400">(Standard 3/2: 216 €)</span>
+                </label>
+                <div class="flex items-center gap-1">
+                  <input id="allowanceInput" type="number" min="0" max="1500" step="1" class="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold text-sky-700 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-sky-300" />
+                  <span class="text-xs text-slate-500 dark:text-slate-400">€</span>
+                </div>
+              </div>
+              <input id="allowanceSlider" type="range" min="0" max="700" step="1" class="w-full" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Ausgaben-Regler & Direkteingaben (Harte Fixkosten inkl. Miete, Strom/Gas, Raten 1-5, Verträge + weitere Kategorien) -->
+        <section aria-labelledby="expensesHeading" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90 sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div>
+              <h2 id="expensesHeading" class="text-lg font-bold text-slate-900 dark:text-white">Monatliche Ausgaben & Harte Fixkosten</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Miete, Strom und Gas, Raten 1–5, Verträge (dynamisch erweiterbar), Grundbedarf, Diesel und Freizeit.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="hardFixedBadge" class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-xs font-bold text-sky-700 dark:text-sky-300">
+                Fix: 1.015,00 €
+              </span>
+              <span id="expensesTotalBadge" class="rounded-lg bg-rose-500/15 px-3 py-1 text-sm font-bold text-rose-700 dark:text-rose-300">
+                1.569,00 €
+              </span>
+            </div>
+          </div>
+
+          <div id="expenseControlsContainer" class="space-y-7"></div>
+        </section>
+      </div>
+
+      <!-- Rechte Spalte (5/12): Kategorien-Aufschlüsselung & Rahmenbedingungen -->
+      <div class="space-y-6 lg:col-span-5">
+        <!-- Übersichtliche Kategorien-Aufschlüsselung mit Balken -->
+        <section aria-labelledby="breakdownHeading" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90 sm:p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div>
+              <h2 id="breakdownHeading" class="text-lg font-bold text-slate-900 dark:text-white">Aufschlüsselung nach Blöcken</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Anteile an den Gesamtausgaben & am Gesamteinkommen</p>
+            </div>
+          </div>
+
+          <div id="categoryBreakdownContainer" class="space-y-3.5"></div>
+
+          <!-- Gesamter Einkommens-Verwendungsbalken -->
+          <div class="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-surface-950/70">
+            <div class="mb-2 flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-800 dark:text-slate-300">Verwendung des Gesamteinkommens</span>
+              <span id="incomeUsageSummary" class="font-medium text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <div id="stackedIncomeBar" class="flex h-3.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"></div>
+            <div id="stackedLegend" class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-700 dark:text-slate-300"></div>
+          </div>
+        </section>
+
+        <!-- Kompakte Info-Box zu Rahmenbedingungen -->
+        <aside aria-labelledby="infoBoxHeading" class="rounded-2xl border border-sky-500/25 bg-white p-5 shadow-lg dark:bg-gradient-to-b dark:from-surface-900 dark:to-surface-850 sm:p-6">
+          <div class="mb-3 flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <h2 id="infoBoxHeading" class="text-base font-bold text-slate-900 dark:text-white">Rahmenbedingungen & Plan-Logik</h2>
+          </div>
+
+          <ul class="space-y-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300 sm:text-sm">
+            <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800/80 dark:bg-surface-950/50">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+              <div>
+                <strong class="text-slate-900 dark:text-white">3/2-Rhythmus = 60 % Präsenz:</strong>
+                3 Tage vor Ort (z. B. Mo–Mi) und 2 Tage Homeoffice (z. B. Do–Fr) bieten einen sicheren Puffer über der <strong class="text-emerald-700 dark:text-emerald-300">52-%-Mindestpräsenz</strong>.
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800/80 dark:bg-surface-950/50">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-500 dark:bg-sky-400"></span>
+              <div>
+                <strong class="text-slate-900 dark:text-white">Harte Fixkosten im Blick:</strong>
+                Umfasst Miete, Strom und Gas, die Raten 1–5 sowie deine laufenden Verträge – getrennt von Grundbedarf, Diesel-Pendeln und Freizeit.
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800/80 dark:bg-surface-950/50">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-500 dark:bg-amber-400"></span>
+              <div>
+                <strong class="text-slate-900 dark:text-white">Geliehener Diesel & Eigenregie beim Schrauben:</strong>
+                ~1.080 km/Monat bei 3 Tagen × 90 km (ca. 110 € Diesel) auf dem geliehenen Diesel; kein eigener Werkstattrücklage-Posten nötig.
+              </div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Erweiterte Budget-Konfiguration für die zweijährige IT-Umschulung ab Januar 2027 (3/2-Hybrid).
+     * Enthält:
+     * - Harte Fixkosten: Miete (extra), Strom und Gas (extra), Raten 1-5 (5 getrennte Felder)
+     *   und Verträge (getrennte Felder + dynamisches Hinzufügen/Löschen weiterer Verträge)
+     * - Grundbedarf Lebensmittel
+     * - Diesel-Pendeln (geliehener Diesel, ca. 1.080 km/Monat bei 3/2, kein Wartungstopf)
+     * - Freizeit & Flexibles
+     */
+    const STORAGE_KEY = 'umschulung_budget_3_2_v2';
+    const THEME_KEY = 'umschulung_budget_theme_v1';
+
+    const DEFAULT_STATE = {
+      presenceDaysPerWeek: 3,
+      dailyDistanceKm: 90,
+      autoAllowance: true,
+      autoDiesel: true,
+      income: {
+        alg1: 1688,
+        trainingBonus: 150,
+        travelAllowance: 216,
+      },
+      categories: [
+        {
+          id: 'housing_utilities',
+          title: 'Wohnen: Miete sowie Strom & Gas',
+          subtitle: 'Harte Fixkosten · Miete und Strom/Gas getrennt erfasst',
+          color: '#38bdf8',
+          badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
+          isHardFixed: true,
+          allowAddItem: false,
+          items: [
+            {
+              id: 'rent_extra',
+              label: 'Miete (extra)',
+              value: 435,
+              min: 0,
+              max: 2000,
+              step: 5,
+            },
+            {
+              id: 'electricity_gas_extra',
+              label: 'Strom und Gas (extra)',
+              value: 80,
+              min: 0,
+              max: 600,
+              step: 5,
+            },
+          ],
+        },
+        {
+          id: 'installments_1_5',
+          title: 'Raten 1 bis 5',
+          subtitle: 'Harte Fixkosten · Fünf getrennte Ratenfelder',
+          color: '#818cf8',
+          badgeClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
+          isHardFixed: true,
+          allowAddItem: false,
+          items: [
+            { id: 'rate_1', label: 'Rate 1', value: 120, min: 0, max: 1000, step: 5 },
+            { id: 'rate_2', label: 'Rate 2', value: 80, min: 0, max: 1000, step: 5 },
+            { id: 'rate_3', label: 'Rate 3', value: 50, min: 0, max: 1000, step: 5 },
+            { id: 'rate_4', label: 'Rate 4', value: 0, min: 0, max: 1000, step: 5 },
+            { id: 'rate_5', label: 'Rate 5', value: 0, min: 0, max: 1000, step: 5 },
+          ],
+        },
+        {
+          id: 'contracts_list',
+          title: 'Mehrere Verträge',
+          subtitle: 'Harte Fixkosten · Einzelne Verträge anpassbar oder neu hinzufügbar',
+          color: '#a855f7',
+          badgeClass: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30',
+          isHardFixed: true,
+          allowAddItem: true,
+          addButtonLabel: '+ Weiteren Vertrag hinzufügen',
+          items: [
+            {
+              id: 'contract_1',
+              label: 'Vertrag 1 (Mobilfunk & Internet)',
+              value: 45,
+              min: 0,
+              max: 400,
+              step: 1,
+              removable: false,
+            },
+            {
+              id: 'contract_2',
+              label: 'Vertrag 2 (Versicherungen)',
+              value: 35,
+              min: 0,
+              max: 500,
+              step: 1,
+              removable: false,
+            },
+            {
+              id: 'contract_3',
+              label: 'Vertrag 3 (Abos & Mitgliedschaften)',
+              value: 20,
+              min: 0,
+              max: 300,
+              step: 1,
+              removable: false,
+            },
+          ],
+        },
+        {
+          id: 'groceries_block',
+          title: 'Grundbedarf Lebensmittel',
+          subtitle: 'Laufender Lebensmitteleinkauf & Haushaltsbedarf',
+          color: '#2dd4bf',
+          badgeClass: 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/30',
+          isHardFixed: false,
+          allowAddItem: false,
+          items: [
+            {
+              id: 'groceries_basic',
+              label: 'Grundbedarf Lebensmittel',
+              value: 300,
+              min: 0,
+              max: 1000,
+              step: 5,
+            },
+          ],
+        },
+        {
+          id: 'diesel_commute',
+          title: 'Diesel-Pendeln',
+          subtitle: 'Geliehener Diesel · ~1.080 km/Monat im 3/2-Rhythmus (kein Wartungstopf)',
+          color: '#f59e0b',
+          badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+          isHardFixed: false,
+          allowAddItem: false,
+          items: [
+            {
+              id: 'diesel',
+              label: 'Diesel',
+              value: 110,
+              min: 0,
+              max: 600,
+              step: 5,
+              isDiesel: true,
+            },
+          ],
+        },
+        {
+          id: 'leisure_personal',
+          title: 'Freizeit & Persönliches',
+          subtitle: 'Flexibler Spielraum & Persönliches',
+          color: '#34d399',
+          badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+          isHardFixed: false,
+          allowAddItem: false,
+          items: [
+            {
+              id: 'leisure_flexible',
+              label: 'Freizeit & Flexibles',
+              value: 144,
+              min: 0,
+              max: 1200,
+              step: 1,
+            },
+          ],
+        },
+      ],
+    };
+
+    let state = loadState();
+    let customContractCounter = computeInitialContractCounter(state);
+
+    /**
+     * Ermittelt den nächsten freien Zähler für neu hinzugefügte Verträge.
+     */
+    function computeInitialContractCounter(currentState) {
+      let maxNum = 3;
+      const contractsCat = currentState.categories.find((c) => c.id === 'contracts_list');
+      if (contractsCat && Array.isArray(contractsCat.items)) {
+        contractsCat.items.forEach((item) => {
+          const match = String(item.label || '').match(/Vertrag\s+(\d+)/i);
+          if (match) {
+            const n = parseInt(match[1], 10);
+            if (Number.isFinite(n) && n > maxNum) maxNum = n;
+          }
+        });
+      }
+      return maxNum + 1;
+    }
+
+    /**
+     * Erstellt eine tiefe Kopie des Standardzustands.
+     */
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    /**
+     * Normalisiert und validiert einen beliebigen Budget-State (aus localStorage oder JSON-Import).
+     */
+    function normalizeState(parsed) {
+      const base = cloneDefaultState();
+      if (!parsed || typeof parsed !== 'object') return base;
+
+      base.presenceDaysPerWeek = clampNumber(parsed.presenceDaysPerWeek, 0, 5, base.presenceDaysPerWeek);
+      base.dailyDistanceKm = clampNumber(parsed.dailyDistanceKm, 0, 250, base.dailyDistanceKm);
+      base.autoAllowance = typeof parsed.autoAllowance === 'boolean' ? parsed.autoAllowance : true;
+      base.autoDiesel = typeof parsed.autoDiesel === 'boolean' ? parsed.autoDiesel : true;
+
+      if (parsed.income && typeof parsed.income === 'object') {
+        base.income.alg1 = clampNumber(parsed.income.alg1, 0, 20000, base.income.alg1);
+        base.income.trainingBonus = clampNumber(parsed.income.trainingBonus, 0, 10000, base.income.trainingBonus);
+        base.income.travelAllowance = clampNumber(parsed.income.travelAllowance, 0, 5000, base.income.travelAllowance);
+      }
+
+      if (Array.isArray(parsed.categories)) {
+        base.categories.forEach((cat) => {
+          const matchedCat = parsed.categories.find((c) => c.id === cat.id);
+          if (!matchedCat || !Array.isArray(matchedCat.items)) return;
+
+          if (cat.allowAddItem) {
+            // Für Verträge: bekannte Standard-Posten aktualisieren und dynamisch ergänzte Posten übernehmen
+            const knownIds = new Set(cat.items.map((i) => i.id));
+            cat.items.forEach((item) => {
+              const found = matchedCat.items.find((i) => i.id === item.id);
+              if (found) {
+                item.value = clampNumber(found.value, 0, 50000, item.value);
+                if (typeof found.label === 'string' && found.label.trim()) {
+                  item.label = found.label.trim();
+                }
+              }
+            });
+
+            matchedCat.items.forEach((extraItem) => {
+              if (extraItem && !knownIds.has(extraItem.id)) {
+                cat.items.push({
+                  id: String(extraItem.id || `contract_custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`),
+                  label: typeof extraItem.label === 'string' && extraItem.label.trim() ? extraItem.label.trim() : 'Zusätzlicher Vertrag',
+                  value: clampNumber(extraItem.value, 0, 50000, 0),
+                  min: 0,
+                  max: 1000,
+                  step: 1,
+                  removable: true,
+                });
+              }
+            });
+          } else {
+            cat.items.forEach((item) => {
+              const found = matchedCat.items.find((i) => i.id === item.id);
+              if (found) {
+                item.value = clampNumber(found.value, 0, 50000, item.value);
+              }
+            });
+          }
+        });
+      }
+
+      return base;
+    }
+
+    /**
+     * Lädt gespeicherte Daten aus dem localStorage.
+     */
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaultState();
+        return normalizeState(JSON.parse(raw));
+      } catch (err) {
+        console.error('Fehler beim Laden aus localStorage:', err);
+        return cloneDefaultState();
+      }
+    }
+
+    /**
+     * Speichert den aktuellen Zustand im localStorage.
+     */
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSaveIndicator('Lokaler Stand gespeichert', true);
+      } catch (err) {
+        console.error('Fehler beim Speichern im localStorage:', err);
+        updateSaveIndicator('Speichern lokal nicht möglich', false);
+      }
+    }
+
+    /**
+     * Wendet Hell- oder Dunkelmodus an und speichert die Auswahl.
+     */
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      const iconEl = document.getElementById('themeIcon');
+      const labelEl = document.getElementById('themeLabel');
+
+      if (theme === 'light') {
+        htmlEl.classList.remove('dark');
+        if (iconEl) iconEl.textContent = '🌙';
+        if (labelEl) labelEl.textContent = 'Dunkelmodus';
+      } else {
+        htmlEl.classList.add('dark');
+        if (iconEl) iconEl.textContent = '☀️';
+        if (labelEl) labelEl.textContent = 'Hellmodus';
+      }
+
+      try {
+        window.localStorage.setItem(THEME_KEY, theme);
+      } catch (err) {
+        console.error('Theme konnte nicht gespeichert werden:', err);
+      }
+    }
+
+    function initTheme() {
+      try {
+        const savedTheme = window.localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          applyTheme(savedTheme);
+          return;
+        }
+      } catch (err) {
+        console.error('Theme konnte nicht geladen werden:', err);
+      }
+      applyTheme('dark');
+    }
+
+    /**
+     * Aktualisiert das Speicher-Badge in der Kopfzeile.
+     */
+    function updateSaveIndicator(text, ok) {
+      const el = document.getElementById('saveIndicator');
+      if (!el) return;
+      el.innerHTML = `
+        <span class="h-2 w-2 rounded-full ${ok ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+        ${escapeHtml(text)}
+      `;
+    }
+
+    /**
+     * Zeigt eine dezente Hinweisbox innerhalb der App an (kein alert/confirm).
+     */
+    function showBanner(message) {
+      const banner = document.getElementById('statusBanner');
+      const textEl = document.getElementById('statusBannerText');
+      if (!banner || !textEl) return;
+      textEl.textContent = message;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById('statusBanner');
+      if (!banner) return;
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
+    }
+
+    function clampNumber(val, min, max, fallback) {
+      const num = Number(val);
+      if (!Number.isFinite(num)) return fallback;
+      return Math.min(max, Math.max(min, num));
+    }
+
+    function formatEuro(amount, showPlus = false) {
+      const absFormatted = new Intl.NumberFormat('de-DE', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(Math.abs(amount));
+
+      if (showPlus && amount > 0) return `+${absFormatted} €`;
+      if (amount < 0) return `-${absFormatted} €`;
+      return `${absFormatted} €`;
+    }
+
+    function formatEuroCompact(amount) {
+      const isWhole = Math.abs(amount - Math.round(amount)) < 0.005;
+      return `${new Intl.NumberFormat('de-DE', {
+        minimumFractionDigits: isWhole ? 0 : 2,
+        maximumFractionDigits: isWhole ? 0 : 2,
+      }).format(amount)} €`;
+    }
+
+    function formatPercent(val) {
+      return `${new Intl.NumberFormat('de-DE', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      }).format(val)} %`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * Berechnet Pendel-Kennzahlen, Fahrtgeld-Richtwert und Diesel-Richtwert.
+     */
+    function getCommuteMetrics() {
+      const daysPerWeek = state.presenceDaysPerWeek;
+      const dailyKm = state.dailyDistanceKm;
+      const presencePercent = (daysPerWeek / 5) * 100;
+      const monthlyKm = Math.round(daysPerWeek * 4 * dailyKm);
+
+      const suggestedAllowance = Math.round((daysPerWeek / 3) * (dailyKm / 90) * 216);
+      const suggestedDiesel = Math.round((monthlyKm / 1080) * 110);
+
+      return {
+        daysPerWeek,
+        dailyKm,
+        presencePercent,
+        monthlyKm,
+        suggestedAllowance,
+        suggestedDiesel,
+      };
+    }
+
+    function syncCommuteDependencies() {
+      const metrics = getCommuteMetrics();
+
+      if (state.autoAllowance) {
+        state.income.travelAllowance = metrics.suggestedAllowance;
+      }
+
+      if (state.autoDiesel) {
+        const dieselCat = state.categories.find((c) => c.id === 'diesel_commute');
+        const dieselItem = dieselCat?.items.find((i) => i.id === 'diesel');
+        if (dieselItem) {
+          dieselItem.value = metrics.suggestedDiesel;
+        }
+      }
+    }
+
+    /**
+     * Fügt einen neuen Vertrag zur Kategorie "Mehrere Verträge" hinzu.
+     */
+    function addNewContract() {
+      const contractsCat = state.categories.find((c) => c.id === 'contracts_list');
+      if (!contractsCat) return;
+
+      const idx = customContractCounter++;
+      const newItem = {
+        id: `contract_custom_${Date.now()}_${idx}`,
+        label: `Vertrag ${idx} (Zusatz)`,
+        value: 0,
+        min: 0,
+        max: 500,
+        step: 1,
+        removable: true,
+      };
+
+      contractsCat.items.push(newItem);
+      saveState();
+      renderExpenseControls();
+      syncFixedInputs();
+      refreshCalculations();
+      showBanner(`"${newItem.label}" wurde hinzugefügt. Bezeichnung und Monatsbetrag kannst du direkt anpassen.`);
+    }
+
+    /**
+     * Entfernt einen dynamisch hinzugefügten Vertrag.
+     */
+    function removeContract(itemId) {
+      const contractsCat = state.categories.find((c) => c.id === 'contracts_list');
+      if (!contractsCat) return;
+
+      const target = contractsCat.items.find((i) => i.id === itemId);
+      contractsCat.items = contractsCat.items.filter((i) => i.id !== itemId);
+      saveState();
+      renderExpenseControls();
+      syncFixedInputs();
+      refreshCalculations();
+      if (target) {
+        showBanner(`"${target.label}" wurde entfernt.`);
+      }
+    }
+
+    /**
+     * Rendert alle Ausgaben-Kategorien und Posten inkl. editierbarer Vertragsnamen und Add/Remove-Buttons.
+     */
+    function renderExpenseControls() {
+      const container = document.getElementById('expenseControlsContainer');
+      if (!container) return;
+
+      container.innerHTML = state.categories
+        .map((cat) => {
+          const catSum = cat.items.reduce((acc, item) => acc + Number(item.value || 0), 0);
+          const itemsHtml = cat.items
+            .map((item) => {
+              const sliderMax = Math.max(item.max, Math.ceil(item.value * 1.25));
+              const isContractEditableLabel = cat.id === 'contracts_list';
+
+              const labelControlHtml = isContractEditableLabel
+                ? `
+                  <div class="flex flex-1 flex-wrap items-center gap-2">
+                    <input
+                      id="label_${item.id}"
+                      data-item-id="${item.id}"
+                      type="text"
+                      value="${escapeHtml(item.label)}"
+                      aria-label="Bezeichnung für ${escapeHtml(item.label)}"
+                      class="contract-label-input min-w-[180px] flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-sm font-medium text-slate-900 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-slate-100"
+                    />
+                    ${
+                      item.removable
+                        ? `<button
+                            type="button"
+                            data-remove-id="${item.id}"
+                            class="remove-contract-btn no-print rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-700 transition hover:bg-rose-500/20 dark:text-rose-300"
+                            title="Vertrag entfernen"
+                          >
+                            Entfernen
+                          </button>`
+                        : ''
+                    }
+                  </div>
+                `
+                : `
+                  <label for="input_${item.id}" class="text-sm font-medium text-slate-800 dark:text-slate-200">
+                    ${escapeHtml(item.label)}
+                  </label>
+                `;
+
+              return `
+                <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 transition hover:border-slate-300 dark:border-slate-800/80 dark:bg-surface-850/60 dark:hover:border-slate-700/90">
+                  <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    ${labelControlHtml}
+                    <div class="flex items-center gap-1">
+                      <input
+                        id="input_${item.id}"
+                        data-item-id="${item.id}"
+                        data-cat-id="${cat.id}"
+                        type="number"
+                        min="0"
+                        max="50000"
+                        step="${item.step}"
+                        value="${item.value}"
+                        aria-label="Betrag in Euro für ${escapeHtml(item.label)}"
+                        class="expense-num-input w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-right text-sm font-semibold text-slate-900 focus:border-sky-400 focus:outline-none dark:border-slate-700 dark:bg-surface-950 dark:text-white"
+                      />
+                      <span class="text-xs text-slate-500 dark:text-slate-400">€</span>
+                    </div>
+                  </div>
+                  <input
+                    id="slider_${item.id}"
+                    data-item-id="${item.id}"
+                    data-cat-id="${cat.id}"
+                    type="range"
+                    min="${item.min}"
+                    max="${sliderMax}"
+                    step="${item.step}"
+                    value="${item.value}"
+                    aria-label="Schieberegler für ${escapeHtml(item.label)}"
+                    class="expense-range-input w-full"
+                  />
+                </div>
+              `;
+            })
+            .join('');
+
+          const addButtonHtml = cat.allowAddItem
+            ? `
+              <button
+                id="addContractBtn"
+                type="button"
+                class="no-print mt-2 inline-flex items-center gap-1.5 rounded-xl border border-dashed border-purple-500/45 bg-purple-500/10 px-3.5 py-2 text-xs font-semibold text-purple-800 transition hover:bg-purple-500/20 dark:text-purple-200"
+              >
+                <span>+</span>
+                <span>${escapeHtml(cat.addButtonLabel || 'Weiteren Vertrag hinzufügen')}</span>
+              </button>
+            `
+            : '';
+
+          return `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full" style="background-color: ${cat.color}"></span>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">${escapeHtml(cat.title)}</h3>
+                  </div>
+                  <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">${escapeHtml(cat.subtitle)}</p>
+                </div>
+                <span id="catBadge_${cat.id}" class="rounded-lg border px-2.5 py-1 text-xs font-bold ${cat.badgeClass}">
+                  ${formatEuroCompact(catSum)}
+                </span>
+              </div>
+              <div class="space-y-2.5">
+                ${itemsHtml}
+              </div>
+              ${addButtonHtml}
+            </div>
+          `;
+        })
+        .join('');
+
+      attachExpenseControlListeners();
+    }
+
+    /**
+     * Verbindet Slider, Zahlenfelder, Vertragsnamen und Hinzufügen/Entfernen-Buttons.
+     */
+    function attachExpenseControlListeners() {
+      document.querySelectorAll('.expense-range-input').forEach((slider) => {
+        slider.addEventListener('input', (e) => {
+          const catId = e.target.getAttribute('data-cat-id');
+          const itemId = e.target.getAttribute('data-item-id');
+          const newVal = clampNumber(e.target.value, 0, 50000, 0);
+
+          if (itemId === 'diesel' && state.autoDiesel) {
+            state.autoDiesel = false;
+            document.getElementById('autoDieselToggle').checked = false;
+          }
+
+          setExpenseValue(catId, itemId, newVal);
+          const numInput = document.getElementById(`input_${itemId}`);
+          if (numInput) numInput.value = newVal;
+          saveState();
+          refreshCalculations();
+        });
+      });
+
+      document.querySelectorAll('.expense-num-input').forEach((input) => {
+        input.addEventListener('input', (e) => {
+          const catId = e.target.getAttribute('data-cat-id');
+          const itemId = e.target.getAttribute('data-item-id');
+          const newVal = clampNumber(e.target.value, 0, 50000, 0);
+
+          if (itemId === 'diesel' && state.autoDiesel) {
+            state.autoDiesel = false;
+            document.getElementById('autoDieselToggle').checked = false;
+          }
+
+          setExpenseValue(catId, itemId, newVal);
+          const slider = document.getElementById(`slider_${itemId}`);
+          if (slider) {
+            if (newVal > Number(slider.max)) {
+              slider.max = Math.ceil(newVal * 1.25);
+            }
+            slider.value = newVal;
+          }
+          saveState();
+          refreshCalculations();
+        });
+      });
+
+      document.querySelectorAll('.contract-label-input').forEach((labelInput) => {
+        labelInput.addEventListener('input', (e) => {
+          const itemId = e.target.getAttribute('data-item-id');
+          const contractsCat = state.categories.find((c) => c.id === 'contracts_list');
+          const item = contractsCat?.items.find((i) => i.id === itemId);
+          if (item) {
+            item.label = e.target.value;
+            saveState();
+          }
+        });
+      });
+
+      const addContractBtn = document.getElementById('addContractBtn');
+      if (addContractBtn) {
+        addContractBtn.addEventListener('click', addNewContract);
+      }
+
+      document.querySelectorAll('.remove-contract-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const itemId = e.currentTarget.getAttribute('data-remove-id');
+          if (itemId) removeContract(itemId);
+        });
+      });
+    }
+
+    function setExpenseValue(catId, itemId, val) {
+      const cat = state.categories.find((c) => c.id === catId);
+      if (!cat) return;
+      const item = cat.items.find((i) => i.id === itemId);
+      if (!item) return;
+      item.value = val;
+    }
+
+    /**
+     * Synchronisiert Pendel- und Einkommensfelder mit dem State.
+     */
+    function syncFixedInputs() {
+      const metrics = getCommuteMetrics();
+
+      document.getElementById('daysSlider').value = state.presenceDaysPerWeek;
+      document.getElementById('daysInput').value = state.presenceDaysPerWeek;
+
+      document.getElementById('distanceSlider').value = Math.min(200, state.dailyDistanceKm);
+      document.getElementById('distanceInput').value = state.dailyDistanceKm;
+
+      document.getElementById('autoAllowanceToggle').checked = state.autoAllowance;
+      document.getElementById('autoDieselToggle').checked = state.autoDiesel;
+
+      document.getElementById('algSlider').value = Math.min(3000, state.income.alg1);
+      document.getElementById('algInput').value = state.income.alg1;
+
+      document.getElementById('bonusSlider').value = Math.min(500, state.income.trainingBonus);
+      document.getElementById('bonusInput').value = state.income.trainingBonus;
+
+      document.getElementById('allowanceSlider').value = Math.min(700, state.income.travelAllowance);
+      document.getElementById('allowanceInput').value = state.income.travelAllowance;
+
+      state.categories.forEach((cat) => {
+        cat.items.forEach((item) => {
+          const numEl = document.getElementById(`input_${item.id}`);
+          const rangeEl = document.getElementById(`slider_${item.id}`);
+          if (numEl) numEl.value = item.value;
+          if (rangeEl) {
+            if (item.value > Number(rangeEl.max)) {
+              rangeEl.max = Math.ceil(item.value * 1.25);
+            }
+            rangeEl.value = item.value;
+          }
+        });
+      });
+
+      document.getElementById('monthlyKmText').textContent = `~${new Intl.NumberFormat('de-DE').format(metrics.monthlyKm)} km / Monat`;
+    }
+
+    /**
+     * Berechnet Live-Summen für Gesamteinnahmen, Harte Fixkosten, Gesamtausgaben,
+     * Überschuss/Defizit und Sparquote und aktualisiert alle UI-Elemente.
+     */
+    function refreshCalculations() {
+      const metrics = getCommuteMetrics();
+
+      const totalIncome =
+        Number(state.income.alg1 || 0) +
+        Number(state.income.trainingBonus || 0) +
+        Number(state.income.travelAllowance || 0);
+
+      const categoryTotals = state.categories.map((cat) => {
+        const sum = cat.items.reduce((acc, item) => acc + Number(item.value || 0), 0);
+        return { ...cat, total: sum };
+      });
+
+      const hardFixedTotal = categoryTotals
+        .filter((c) => c.isHardFixed)
+        .reduce((acc, c) => acc + c.total, 0);
+
+      const totalExpenses = categoryTotals.reduce((acc, c) => acc + c.total, 0);
+      const balance = totalIncome - totalExpenses;
+      const savingsRate = totalIncome > 0 ? (balance / totalIncome) * 100 : 0;
+
+      // Präsenz-Badge & Rhythmus-Anzeige
+      const presencePctRounded = Math.round(metrics.presencePercent);
+      const isPresenceOk = metrics.presencePercent >= 52;
+      const badgeEl = document.getElementById('presenceBadge');
+      if (badgeEl) {
+        badgeEl.textContent = `${presencePctRounded} % Präsenz (${isPresenceOk ? '≥ 52 % Pflicht' : 'unter 52 % Pflicht!'})`;
+        badgeEl.className = isPresenceOk
+          ? 'inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300'
+          : 'inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-300';
+      }
+
+      const commutePill = document.getElementById('commuteQuotePill');
+      if (commutePill) {
+        const hoDays = Math.max(0, 5 - metrics.daysPerWeek);
+        commutePill.textContent = `${metrics.daysPerWeek}/${hoDays} Rhythmus · ${presencePctRounded} % Präsenz`;
+      }
+
+      const presenceWarn = document.getElementById('presenceWarningText');
+      if (presenceWarn) {
+        if (metrics.presencePercent >= 52) {
+          presenceWarn.textContent = `${presencePctRounded}% Präsenz (≥ 52% OK)`;
+          presenceWarn.className = 'font-medium text-emerald-600 dark:text-emerald-400';
+        } else {
+          presenceWarn.textContent = `${presencePctRounded}% Präsenz (< 52% knapp!)`;
+          presenceWarn.className = 'font-medium text-amber-700 dark:text-amber-400';
+        }
+      }
+
+      // Obere KPI-Karten
+      document.getElementById('kpiIncome').textContent = formatEuro(totalIncome);
+      document.getElementById('kpiIncomeSub').textContent =
+        `${formatEuroCompact(state.income.alg1)} ALG I + ${formatEuroCompact(state.income.trainingBonus)} Prämie + ${formatEuroCompact(state.income.travelAllowance)} Fahrtgeld`;
+
+      document.getElementById('kpiHardFixed').textContent = formatEuro(hardFixedTotal);
+      document.getElementById('kpiHardFixedSub').textContent =
+        `${formatPercent(totalIncome > 0 ? (hardFixedTotal / totalIncome) * 100 : 0)} der Gesamteinnahmen`;
+
+      document.getElementById('kpiExpenses').textContent = formatEuro(totalExpenses);
+      document.getElementById('incomeTotalBadge').textContent = formatEuro(totalIncome);
+      document.getElementById('hardFixedBadge').textContent = `Fix: ${formatEuroCompact(hardFixedTotal)}`;
+      document.getElementById('expensesTotalBadge').textContent = formatEuro(totalExpenses);
+
+      const balanceCard = document.getElementById('balanceCard');
+      const balanceLabel = document.getElementById('balanceLabel');
+      const balanceTag = document.getElementById('balanceTag');
+      const kpiBalance = document.getElementById('kpiBalance');
+      const kpiBalanceSub = document.getElementById('kpiBalanceSub');
+
+      kpiBalance.textContent = formatEuro(balance, true);
+
+      if (balance >= 0) {
+        balanceCard.className =
+          'rounded-2xl border border-emerald-500/35 bg-white p-5 shadow-lg dark:border-emerald-500/30 dark:bg-gradient-to-br dark:from-emerald-950/40 dark:via-surface-900 dark:to-surface-900';
+        balanceLabel.className = 'text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300';
+        balanceLabel.textContent = 'Monatlicher Überschuss';
+        balanceTag.className = 'rounded-lg bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300';
+        balanceTag.textContent = balance === 0 ? 'Ausgeglichen' : 'Positiv';
+        kpiBalance.className = 'mt-2.5 text-2xl font-extrabold tracking-tight text-emerald-700 dark:text-emerald-300 sm:text-3xl';
+        kpiBalanceSub.textContent = 'Monatlicher Puffer für Rücklagen oder Extras';
+      } else {
+        balanceCard.className =
+          'rounded-2xl border border-rose-500/40 bg-white p-5 shadow-lg dark:border-rose-500/35 dark:bg-gradient-to-br dark:from-rose-950/45 dark:via-surface-900 dark:to-surface-900';
+        balanceLabel.className = 'text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-300';
+        balanceLabel.textContent = 'Monatliches Defizit';
+        balanceTag.className = 'rounded-lg bg-rose-500/15 px-2 py-0.5 text-[11px] font-semibold text-rose-700 dark:text-rose-300';
+        balanceTag.textContent = 'Über Budget';
+        kpiBalance.className = 'mt-2.5 text-2xl font-extrabold tracking-tight text-rose-700 dark:text-rose-300 sm:text-3xl';
+        kpiBalanceSub.textContent = 'Ausgaben liegen aktuell über dem Gesamteinkommen';
+      }
+
+      const kpiSavingsRate = document.getElementById('kpiSavingsRate');
+      const savingsBar = document.getElementById('savingsBar');
+      kpiSavingsRate.textContent = formatPercent(savingsRate);
+      kpiSavingsRate.className =
+        savingsRate >= 0
+          ? 'mt-2.5 text-2xl font-extrabold tracking-tight text-indigo-700 dark:text-indigo-300 sm:text-3xl'
+          : 'mt-2.5 text-2xl font-extrabold tracking-tight text-rose-700 dark:text-rose-300 sm:text-3xl';
+      const clampedBar = Math.max(0, Math.min(100, savingsRate));
+      savingsBar.style.width = `${clampedBar}%`;
+      savingsBar.className =
+        savingsRate >= 0
+          ? 'h-full rounded-full bg-indigo-500 transition-all duration-300 dark:bg-indigo-400'
+          : 'h-full rounded-full bg-rose-500 transition-all duration-300 dark:bg-rose-400';
+
+      // Kategorie-Aufschlüsselung
+      const breakdownContainer = document.getElementById('categoryBreakdownContainer');
+      breakdownContainer.innerHTML = categoryTotals
+        .map((cat) => {
+          const badge = document.getElementById(`catBadge_${cat.id}`);
+          if (badge) badge.textContent = formatEuroCompact(cat.total);
+
+          const shareOfExpenses = totalExpenses > 0 ? (cat.total / totalExpenses) * 100 : 0;
+          const shareOfIncome = totalIncome > 0 ? (cat.total / totalIncome) * 100 : 0;
+
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/90 p-3.5 dark:border-slate-800/80 dark:bg-surface-850/70">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="h-3 w-3 rounded-full" style="background-color: ${cat.color}"></span>
+                  <span class="text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(cat.title)}</span>
+                </div>
+                <span class="text-sm font-bold text-slate-900 dark:text-white">${formatEuro(cat.total)}</span>
+              </div>
+              <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                <div
+                  class="h-full rounded-full transition-all duration-300"
+                  style="width: ${Math.min(100, shareOfExpenses).toFixed(1)}%; background-color: ${cat.color};"
+                ></div>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span>${formatPercent(shareOfExpenses)} der Ausgaben</span>
+                <span>${formatPercent(shareOfIncome)} vom Einkommen</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Gestapelter Gesamtbalken für die Einkommensverwendung
+      const stackedBar = document.getElementById('stackedIncomeBar');
+      const stackedLegend = document.getElementById('stackedLegend');
+      const usageSummary = document.getElementById('incomeUsageSummary');
+
+      if (totalIncome > 0) {
+        const segments = categoryTotals.map((cat) => ({
+          label: cat.title,
+          amount: cat.total,
+          pct: Math.max(0, (cat.total / totalIncome) * 100),
+          color: cat.color,
+        }));
+
+        if (balance > 0) {
+          segments.push({
+            label: 'Überschuss / Puffer',
+            amount: balance,
+            pct: (balance / totalIncome) * 100,
+            color: '#6366f1',
+          });
+        }
+
+        const totalShownPct = segments.reduce((acc, s) => acc + s.pct, 0);
+        const scale = totalShownPct > 100 ? 100 / totalShownPct : 1;
+
+        stackedBar.innerHTML = segments
+          .map(
+            (seg) => `
+              <div
+                title="${escapeHtml(seg.label)}: ${formatEuro(seg.amount)}"
+                style="width: ${(seg.pct * scale).toFixed(2)}%; background-color: ${seg.color};"
+                class="h-full transition-all duration-300"
+              ></div>
+            `
+          )
+          .join('');
+
+        stackedLegend.innerHTML = segments
+          .map(
+            (seg) => `
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full" style="background-color: ${seg.color};"></span>
+                <span>${escapeHtml(seg.label)} (${formatEuroCompact(seg.amount)})</span>
+              </span>
+            `
+          )
+          .join('');
+
+        usageSummary.textContent =
+          balance >= 0
+            ? `${formatPercent((totalExpenses / totalIncome) * 100)} verplant · ${formatPercent(savingsRate)} Puffer`
+            : `${formatPercent((totalExpenses / totalIncome) * 100)} verplant · ${formatEuro(Math.abs(balance))} über Einkommen`;
+      } else {
+        stackedBar.innerHTML = '';
+        stackedLegend.innerHTML = '<span class="text-slate-500">Kein Einkommen hinterlegt</span>';
+        usageSummary.textContent = '0,0 %';
+      }
+    }
+
+    /**
+     * Exportiert den aktuellen Budget-Stand als JSON-Datei.
+     */
+    function exportStateAsJson() {
+      try {
+        const payload = {
+          app: 'Budget-Rechner IT-Umschulung (3/2-Hybrid)',
+          exportedAt: new Date().toISOString(),
+          data: state,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'budget-umschulung-3-2.json';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showBanner('Budget-Daten wurden als JSON-Datei (budget-umschulung-3-2.json) exportiert.');
+      } catch (err) {
+        console.error('Export fehlgeschlagen:', err);
+        showBanner('Export als JSON war in diesem Browser nicht möglich.');
+      }
+    }
+
+    /**
+     * Importiert einen Budget-Stand aus einer ausgewählten JSON-Datei.
+     */
+    function handleImportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(String(event.target?.result || ''));
+          const candidate = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+          state = normalizeState(candidate);
+          customContractCounter = computeInitialContractCounter(state);
+          saveState();
+          renderExpenseControls();
+          syncFixedInputs();
+          refreshCalculations();
+          showBanner(`JSON-Datei "${file.name}" wurde erfolgreich importiert und gespeichert.`);
+        } catch (err) {
+          console.error('Import fehlgeschlagen:', err);
+          showBanner('Die gewählte Datei enthielt kein gültiges JSON-Budgetformat.');
+        }
+      };
+      reader.onerror = () => {
+        showBanner('Beim Lesen der JSON-Datei ist ein Fehler aufgetreten.');
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    /**
+     * Registriert alle Event-Listener für Theme, Export/Import, Drucken, Reset, Pendeln und Einkommen.
+     */
+    function initEventListeners() {
+      // Hell-/Dunkelmodus
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+
+      // JSON Export & Import
+      document.getElementById('exportJsonBtn').addEventListener('click', exportStateAsJson);
+
+      const fileInput = document.getElementById('importFileInput');
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        fileInput.value = '';
+        fileInput.click();
+      });
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleImportFile(file);
+      });
+
+      // Druckansicht
+      document.getElementById('printBtn').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Präsenztage / Woche
+      const daysSlider = document.getElementById('daysSlider');
+      const daysInput = document.getElementById('daysInput');
+      function handleDaysChange(rawVal) {
+        state.presenceDaysPerWeek = clampNumber(rawVal, 0, 5, 3);
+        syncCommuteDependencies();
+        syncFixedInputs();
+        saveState();
+        refreshCalculations();
+      }
+      daysSlider.addEventListener('input', (e) => handleDaysChange(e.target.value));
+      daysInput.addEventListener('input', (e) => handleDaysChange(e.target.value));
+
+      // Tagespendelstrecke
+      const distanceSlider = document.getElementById('distanceSlider');
+      const distanceInput = document.getElementById('distanceInput');
+      function handleDistanceChange(rawVal) {
+        state.dailyDistanceKm = clampNumber(rawVal, 0, 250, 90);
+        syncCommuteDependencies();
+        syncFixedInputs();
+        saveState();
+        refreshCalculations();
+      }
+      distanceSlider.addEventListener('input', (e) => handleDistanceChange(e.target.value));
+      distanceInput.addEventListener('input', (e) => handleDistanceChange(e.target.value));
+
+      // Auto-Kopplung Fahrtgeld & Diesel
+      document.getElementById('autoAllowanceToggle').addEventListener('change', (e) => {
+        state.autoAllowance = e.target.checked;
+        if (state.autoAllowance) {
+          syncCommuteDependencies();
+          syncFixedInputs();
+        }
+        saveState();
+        refreshCalculations();
+      });
+
+      document.getElementById('autoDieselToggle').addEventListener('change', (e) => {
+        state.autoDiesel = e.target.checked;
+        if (state.autoDiesel) {
+          syncCommuteDependencies();
+          syncFixedInputs();
+        }
+        saveState();
+        refreshCalculations();
+      });
+
+      // ALG I
+      const algSlider = document.getElementById('algSlider');
+      const algInput = document.getElementById('algInput');
+      function handleAlgChange(rawVal) {
+        state.income.alg1 = clampNumber(rawVal, 0, 20000, 1688);
+        algSlider.value = Math.min(3000, state.income.alg1);
+        algInput.value = state.income.alg1;
+        saveState();
+        refreshCalculations();
+      }
+      algSlider.addEventListener('input', (e) => handleAlgChange(e.target.value));
+      algInput.addEventListener('input', (e) => handleAlgChange(e.target.value));
+
+      // Weiterbildungsgeld
+      const bonusSlider = document.getElementById('bonusSlider');
+      const bonusInput = document.getElementById('bonusInput');
+      function handleBonusChange(rawVal) {
+        state.income.trainingBonus = clampNumber(rawVal, 0, 10000, 150);
+        bonusSlider.value = Math.min(500, state.income.trainingBonus);
+        bonusInput.value = state.income.trainingBonus;
+        saveState();
+        refreshCalculations();
+      }
+      bonusSlider.addEventListener('input', (e) => handleBonusChange(e.target.value));
+      bonusInput.addEventListener('input', (e) => handleBonusChange(e.target.value));
+
+      // Fahrtgeld
+      const allowanceSlider = document.getElementById('allowanceSlider');
+      const allowanceInput = document.getElementById('allowanceInput');
+      function handleAllowanceChange(rawVal) {
+        state.autoAllowance = false;
+        document.getElementById('autoAllowanceToggle').checked = false;
+        state.income.travelAllowance = clampNumber(rawVal, 0, 5000, 216);
+        allowanceSlider.value = Math.min(700, state.income.travelAllowance);
+        allowanceInput.value = state.income.travelAllowance;
+        saveState();
+        refreshCalculations();
+      }
+      allowanceSlider.addEventListener('input', (e) => handleAllowanceChange(e.target.value));
+      allowanceInput.addEventListener('input', (e) => handleAllowanceChange(e.target.value));
+
+      // Reset auf 3/2-Standard
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        state = cloneDefaultState();
+        customContractCounter = computeInitialContractCounter(state);
+        saveState();
+        renderExpenseControls();
+        syncFixedInputs();
+        refreshCalculations();
+        showBanner('Alle Werte wurden auf den 3/2-Standard zurückgesetzt (inkl. Miete, Strom/Gas, Raten 1–5 und Standard-Verträgen).');
+      });
+
+      document.getElementById('closeBannerBtn').addEventListener('click', hideBanner);
+    }
+
+    // App initialisieren
+    initTheme();
+    renderExpenseControls();
+    initEventListeners();
+    syncFixedInputs();
+    refreshCalculations();
+  </script>
+</body>
+</html>
