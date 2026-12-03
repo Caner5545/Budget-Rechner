@@ -141,7 +141,7 @@
           Monatsbudget-Rechner · 3/2-Hybrid-Rhythmus
         </h1>
         <p class="max-w-3xl text-sm text-slate-600 dark:text-slate-400">
-          Detaillierte Kalkulation für Miete, Strom/Gas, Raten 1–5, Verträge, Grundbedarf, Diesel-Pendeln und Freizeit – inklusive automatischer Speicherung, Export/Import und Druckansicht.
+          Detaillierte Kalkulation für Miete, Strom/Gas, Raten, Verträge, Grundbedarf, Pendelkosten und Freizeit – inklusive automatischer Speicherung, Export/Import und Druckansicht.
         </p>
       </div>
 
@@ -224,7 +224,7 @@
         </div>
         <div id="kpiHardFixed" class="mt-2.5 text-2xl font-extrabold tracking-tight text-sky-700 dark:text-sky-300 sm:text-3xl">1.015,00 €</div>
         <p id="kpiHardFixedSub" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-          Ohne Lebensmittel, Diesel & Freizeit
+          Ohne Lebensmittel, Kraftstoff & Freizeit
         </p>
       </div>
 
@@ -236,7 +236,7 @@
         </div>
         <div id="kpiExpenses" class="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">1.569,00 €</div>
         <p id="kpiExpensesSub" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-          Fixkosten + Grundbedarf + Diesel + Freizeit
+          Fixkosten + Grundbedarf + Kraftstoff + Freizeit
         </p>
       </div>
 
@@ -273,9 +273,9 @@
         <section aria-labelledby="commuteHeading" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-surface-900/90 sm:p-6">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">
             <div>
-              <h2 id="commuteHeading" class="text-lg font-bold text-slate-900 dark:text-white">Pendel-Rhythmus, Fahrtgeld & Diesel</h2>
+              <h2 id="commuteHeading" class="text-lg font-bold text-slate-900 dark:text-white">Pendel-Rhythmus, Fahrtgeld & Kraftstoff</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400">
-                Steuert Präsenztage/Woche und Tagesstrecke (Hin- & Rückfahrt) für den geliehenen Diesel im 3/2-Rhythmus.
+                Steuert Präsenztage/Woche und Tagesstrecke (Hin- & Rückfahrt) für den geliehenen Kraftstoff im 3/2-Rhythmus.
               </p>
             </div>
             <span id="commuteQuotePill" class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-700 dark:text-sky-300">
@@ -333,7 +333,7 @@
             </div>
           </div>
 
-          <!-- Kopplungs-Optionen für Fahrtgeld & Diesel -->
+          <!-- Kopplungs-Optionen für Fahrtgeld & Kraftstoff -->
           <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/90 p-3 text-xs text-slate-700 transition hover:border-slate-300 dark:border-slate-800/80 dark:bg-surface-950/50 dark:text-slate-300 dark:hover:border-slate-700">
               <input id="autoAllowanceToggle" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-400 text-sky-500 focus:ring-sky-500 dark:border-slate-600 dark:bg-slate-800" />
@@ -344,10 +344,10 @@
             </label>
 
             <label class="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/90 p-3 text-xs text-slate-700 transition hover:border-slate-300 dark:border-slate-800/80 dark:bg-surface-950/50 dark:text-slate-300 dark:hover:border-slate-700">
-              <input id="autoDieselToggle" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-400 text-sky-500 focus:ring-sky-500 dark:border-slate-600 dark:bg-slate-800" />
+              <input id="autoKraftstoffToggle" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-400 text-sky-500 focus:ring-sky-500 dark:border-slate-600 dark:bg-slate-800" />
               <span>
-                <strong class="block text-slate-900 dark:text-slate-100">Dieselkosten automatisch aus km ableiten</strong>
-                Basis: ~1.080 km/Monat bei 3/2 = 110 € Diesel (geliehener Diesel).
+                <strong class="block text-slate-900 dark:text-slate-100">Kraftstoffkosten automatisch aus km ableiten</strong>
+                Basis: ~1.080 km/Monat bei 3/2 = 110 € Kraftstoff.
               </span>
             </label>
           </div>
@@ -410,7 +410,7 @@
             <div>
               <h2 id="expensesHeading" class="text-lg font-bold text-slate-900 dark:text-white">Monatliche Ausgaben & Harte Fixkosten</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400">
-                Miete, Strom und Gas, Raten 1–5, Verträge (dynamisch erweiterbar), Grundbedarf, Diesel und Freizeit.
+                Miete, Strom und Gas, Raten 1–5, Verträge (dynamisch erweiterbar), Grundbedarf, Kraftstoff und Freizeit.
               </p>
             </div>
             <div class="flex items-center gap-2">
@@ -474,14 +474,14 @@
               <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-500 dark:bg-sky-400"></span>
               <div>
                 <strong class="text-slate-900 dark:text-white">Harte Fixkosten im Blick:</strong>
-                Umfasst Miete, Strom und Gas, die Raten 1–5 sowie deine laufenden Verträge – getrennt von Grundbedarf, Diesel-Pendeln und Freizeit.
+                Umfasst Miete, Strom und Gas, die Raten 1–5 sowie deine laufenden Verträge – getrennt von Grundbedarf, Kraftstoff-Pendeln und Freizeit.
               </div>
             </li>
             <li class="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800/80 dark:bg-surface-950/50">
               <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-500 dark:bg-amber-400"></span>
               <div>
-                <strong class="text-slate-900 dark:text-white">Geliehener Diesel & Eigenregie beim Schrauben:</strong>
-                ~1.080 km/Monat bei 3 Tagen × 90 km (ca. 110 € Diesel) auf dem geliehenen Diesel; kein eigener Werkstattrücklage-Posten nötig.
+                <strong class="text-slate-900 dark:text-white">Kraftstoff & Eigenregie beim Schrauben:</strong>
+                ~1.080 km/Monat bei 3 Tagen × 90 km (ca. 110 € Kraftstoff); kein eigener Werkstattrücklage-Posten nötig.
               </div>
             </li>
           </ul>
@@ -497,7 +497,7 @@
      * - Harte Fixkosten: Miete (extra), Strom und Gas (extra), Raten 1-5 (5 getrennte Felder)
      *   und Verträge (getrennte Felder + dynamisches Hinzufügen/Löschen weiterer Verträge)
      * - Grundbedarf Lebensmittel
-     * - Diesel-Pendeln (geliehener Diesel, ca. 1.080 km/Monat bei 3/2, kein Wartungstopf)
+     * - Kraftstoff-Pendeln (ca. 1.080 km/Monat bei 3/2, kein Wartungstopf)
      * - Freizeit & Flexibles
      */
     const STORAGE_KEY = 'umschulung_budget_3_2_v2';
@@ -507,7 +507,7 @@
       presenceDaysPerWeek: 3,
       dailyDistanceKm: 90,
       autoAllowance: true,
-      autoDiesel: true,
+      autoKraftstoff: true,
       income: {
         alg1: 1688,
         trainingBonus: 150,
@@ -616,22 +616,22 @@
           ],
         },
         {
-          id: 'diesel_commute',
-          title: 'Diesel-Pendeln',
-          subtitle: 'Geliehener Diesel · ~1.080 km/Monat im 3/2-Rhythmus (kein Wartungstopf)',
+          id: 'kraftstoff_commute',
+          title: 'Kraftstoff-Pendeln',
+          subtitle: '~1.080 km/Monat im 3/2-Rhythmus (kein Wartungstopf)',
           color: '#f59e0b',
           badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
           isHardFixed: false,
           allowAddItem: false,
           items: [
             {
-              id: 'diesel',
-              label: 'Diesel',
+              id: 'kraftstoff',
+              label: 'Kraftstoff',
               value: 110,
               min: 0,
               max: 600,
               step: 5,
-              isDiesel: true,
+              isKraftstoff: true,
             },
           ],
         },
@@ -695,7 +695,7 @@
       base.presenceDaysPerWeek = clampNumber(parsed.presenceDaysPerWeek, 0, 5, base.presenceDaysPerWeek);
       base.dailyDistanceKm = clampNumber(parsed.dailyDistanceKm, 0, 250, base.dailyDistanceKm);
       base.autoAllowance = typeof parsed.autoAllowance === 'boolean' ? parsed.autoAllowance : true;
-      base.autoDiesel = typeof parsed.autoDiesel === 'boolean' ? parsed.autoDiesel : true;
+      base.autoKraftstoff = typeof parsed.autoKraftstoff === 'boolean' ? parsed.autoKraftstoff : true;
 
       if (parsed.income && typeof parsed.income === 'object') {
         base.income.alg1 = clampNumber(parsed.income.alg1, 0, 20000, base.income.alg1);
@@ -739,6 +739,9 @@
               const found = matchedCat.items.find((i) => i.id === item.id);
               if (found) {
                 item.value = clampNumber(found.value, 0, 50000, item.value);
+                if (typeof found.label === 'string' && found.label.trim()) {
+                  item.label = found.label.trim();
+                }
               }
             });
           }
@@ -885,7 +888,7 @@
     }
 
     /**
-     * Berechnet Pendel-Kennzahlen, Fahrtgeld-Richtwert und Diesel-Richtwert.
+     * Berechnet Pendel-Kennzahlen, Fahrtgeld-Richtwert und Kraftstoff-Richtwert.
      */
     function getCommuteMetrics() {
       const daysPerWeek = state.presenceDaysPerWeek;
@@ -894,7 +897,7 @@
       const monthlyKm = Math.round(daysPerWeek * 4 * dailyKm);
 
       const suggestedAllowance = Math.round((daysPerWeek / 3) * (dailyKm / 90) * 216);
-      const suggestedDiesel = Math.round((monthlyKm / 1080) * 110);
+      const suggestedKraftstoff = Math.round((monthlyKm / 1080) * 110);
 
       return {
         daysPerWeek,
@@ -902,7 +905,7 @@
         presencePercent,
         monthlyKm,
         suggestedAllowance,
-        suggestedDiesel,
+        suggestedKraftstoff,
       };
     }
 
@@ -913,11 +916,11 @@
         state.income.travelAllowance = metrics.suggestedAllowance;
       }
 
-      if (state.autoDiesel) {
-        const dieselCat = state.categories.find((c) => c.id === 'diesel_commute');
-        const dieselItem = dieselCat?.items.find((i) => i.id === 'diesel');
-        if (dieselItem) {
-          dieselItem.value = metrics.suggestedDiesel;
+      if (state.autoKraftstoff) {
+        const kraftstoffCat = state.categories.find((c) => c.id === 'kraftstoff_commute');
+        const kraftstoffItem = kraftstoffCat?.items.find((i) => i.id === 'kraftstoff');
+        if (kraftstoffItem) {
+          kraftstoffItem.value = metrics.suggestedKraftstoff;
         }
       }
     }
@@ -979,14 +982,15 @@
           const itemsHtml = cat.items
             .map((item) => {
               const sliderMax = Math.max(item.max, Math.ceil(item.value * 1.25));
-              const isContractEditableLabel = cat.id === 'contracts_list';
+              const isEditableLabel = cat.id === 'contracts_list' || cat.id === 'installments_1_5';
 
-              const labelControlHtml = isContractEditableLabel
+              const labelControlHtml = isEditableLabel
                 ? `
                   <div class="flex flex-1 flex-wrap items-center gap-2">
                     <input
                       id="label_${item.id}"
                       data-item-id="${item.id}"
+                      data-cat-id="${cat.id}"
                       type="text"
                       value="${escapeHtml(item.label)}"
                       aria-label="Bezeichnung für ${escapeHtml(item.label)}"
@@ -1098,9 +1102,9 @@
           const itemId = e.target.getAttribute('data-item-id');
           const newVal = clampNumber(e.target.value, 0, 50000, 0);
 
-          if (itemId === 'diesel' && state.autoDiesel) {
-            state.autoDiesel = false;
-            document.getElementById('autoDieselToggle').checked = false;
+          if (itemId === 'kraftstoff' && state.autoKraftstoff) {
+            state.autoKraftstoff = false;
+            document.getElementById('autoKraftstoffToggle').checked = false;
           }
 
           setExpenseValue(catId, itemId, newVal);
@@ -1117,9 +1121,9 @@
           const itemId = e.target.getAttribute('data-item-id');
           const newVal = clampNumber(e.target.value, 0, 50000, 0);
 
-          if (itemId === 'diesel' && state.autoDiesel) {
-            state.autoDiesel = false;
-            document.getElementById('autoDieselToggle').checked = false;
+          if (itemId === 'kraftstoff' && state.autoKraftstoff) {
+            state.autoKraftstoff = false;
+            document.getElementById('autoKraftstoffToggle').checked = false;
           }
 
           setExpenseValue(catId, itemId, newVal);
@@ -1137,9 +1141,10 @@
 
       document.querySelectorAll('.contract-label-input').forEach((labelInput) => {
         labelInput.addEventListener('input', (e) => {
+          const catId = e.target.getAttribute('data-cat-id');
           const itemId = e.target.getAttribute('data-item-id');
-          const contractsCat = state.categories.find((c) => c.id === 'contracts_list');
-          const item = contractsCat?.items.find((i) => i.id === itemId);
+          const category = state.categories.find((c) => c.id === catId);
+          const item = category?.items.find((i) => i.id === itemId);
           if (item) {
             item.label = e.target.value;
             saveState();
@@ -1181,7 +1186,7 @@
       document.getElementById('distanceInput').value = state.dailyDistanceKm;
 
       document.getElementById('autoAllowanceToggle').checked = state.autoAllowance;
-      document.getElementById('autoDieselToggle').checked = state.autoDiesel;
+      document.getElementById('autoKraftstoffToggle').checked = state.autoKraftstoff;
 
       document.getElementById('algSlider').value = Math.min(3000, state.income.alg1);
       document.getElementById('algInput').value = state.income.alg1;
@@ -1519,7 +1524,7 @@
       distanceSlider.addEventListener('input', (e) => handleDistanceChange(e.target.value));
       distanceInput.addEventListener('input', (e) => handleDistanceChange(e.target.value));
 
-      // Auto-Kopplung Fahrtgeld & Diesel
+      // Auto-Kopplung Fahrtgeld & Kraftstoff
       document.getElementById('autoAllowanceToggle').addEventListener('change', (e) => {
         state.autoAllowance = e.target.checked;
         if (state.autoAllowance) {
@@ -1530,9 +1535,9 @@
         refreshCalculations();
       });
 
-      document.getElementById('autoDieselToggle').addEventListener('change', (e) => {
-        state.autoDiesel = e.target.checked;
-        if (state.autoDiesel) {
+      document.getElementById('autoKraftstoffToggle').addEventListener('change', (e) => {
+        state.autoKraftstoff = e.target.checked;
+        if (state.autoKraftstoff) {
           syncCommuteDependencies();
           syncFixedInputs();
         }
